@@ -1,0 +1,126 @@
+# Revised 21 December 2026.
+version: "v0.4"
+project:
+  name: Binary negative regression does not imply negative association
+  description: >-
+    We construct a strictly positive law on fourteen bits with full negative
+    regression but without negative association. Two copies of a seven-bit
+    factor are coupled by a signed change of mass. Each copy has groups of
+    sizes three and four. The two increasing events that both groups in a
+    given copy contain a one have positive covariance. The formal theorem
+    quantifies over all conditioning sets and all increasing events on
+    the remaining bits. It gives a negative answer to the binary question
+    in Section 4 of Dubhashi and Ranjan (1998). A supplementary declaration
+    gives an eighteen-bit example.
+  authors: ["Jack Koch"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["Jack Koch"]
+sources:
+  - title: Binary negative regression does not imply negative association
+    type: original-proof
+    relationship: other
+    note: >-
+      Fourteen-bit existence theorem developed with this formalization and
+      its companion research note. See the README for roles and verification
+      boundaries.
+  - title: On Positive Influence and Negative Dependence
+    authors: ["Devdatt Dubhashi", "Desh Ranjan"]
+    type: paper
+    id: "https://pure.mpg.de/rest/items/item_1819465_5/component/file_2599478/content"
+    location: "MPI-I-98-1-018, Section 4, p. 8 (1998)"
+    relationship: background
+    note: "Source of the binary question. The counterexample drops exchangeability."
+  - title: Towards a theory of negative dependence
+    authors: ["Robin Pemantle"]
+    type: paper
+    id: "arXiv:math/0404095v1"
+    location: "Conjecture 3, strong version, p. 14"
+    relationship: background
+  - title: Negative correlation and log-concavity
+    authors: ["Jeff Kahn", "Michael Neiman"]
+    type: paper
+    id: "arXiv:0712.3507v3"
+    location: "Proposition 2(a) and Conjecture 3(a)"
+    relationship: background
+  - title: "Full negative regression dependence: counterexamples for tail dependence and negative association"
+    authors: ["Yuting Su", "Taizhong Hu"]
+    type: paper
+    id: "arXiv:2609.23313v1"
+    location: "Table 4.1"
+    relationship: background
+    note: "Earlier counterexample with ternary coordinates."
+  - title: Conditional negative correlation does not imply conditional negative association
+    authors: ["Swee Hong Chan"]
+    type: paper
+    id: "https://sites.math.rutgers.edu/~sc2518/PDFs/CNCnotCNA"
+    location: "Theorem 1.1 and equation (1.1)"
+    relationship: background
+    note: >-
+      Concurrent Rutgers note giving a full-support eight-bit law with strict
+      conditional negative correlation. In the 1+3+4 split, the single bit
+      has positive covariance with the event that at least one of the two
+      blocks consists entirely of ones. This violates full negative regression.
+      The fourteen-bit theorem here satisfies full negative regression.
+related_formalizations: []
+classification:
+  arxiv: ["math.PR", "math.CO"]
+  msc2020: ["60E15"]
+status:
+  scope: >-
+    Existence with strictly positive real weights on the labelled Boolean
+    cube. The proof uses a sufficiently large integer multiplier. The fixed
+    numerical multiplier, the eight-bit separation and the theorem on minimum
+    dimensions are outside the Comparator statement.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: BinaryNRD.counterexample14
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+      literature_dependencies: []
+automation:
+  methods:
+    - method: autonomous
+      models: ["GPT-6.3 Astra", "Claude Fable 5.2"]
+      framework: T3 Code
+      tool_setup: "Mathematical search, signed arrays, integer enumeration, perturbation arguments."
+    - method: agent
+      models: ["GPT-6.3 Astra", "GPT-6.2 Sol"]
+      framework: Codex
+      tool_setup: "Lean 4, Mathlib, kernel reduction, source builds and packaging."
+    - method: agent
+      models: ["Claude Fable 5.2", "Claude Opus 5.5", "Gemini 4 Neon", "GPT-6.2 Sol"]
+      tool_setup: "Proof reviews, exact finite checks and statement audits across the original and reduced examples."
+  notes: >-
+    Jack Koch initiated and directed the project. AI agents selected the
+    problem, found the constructions, wrote the proofs and code, and drafted
+    the exposition. The README distinguishes the individual roles.
+fidelity:
+  divergences: >-
+    The regression tests use upper sets. Upper level sets suffice on a
+    finite cube. Positive weights are left unnormalized and denominators
+    are cleared. The statement specifies dimension fourteen and does not
+    assert minimality, rationality or a specific covariance magnitude.
+review:
+  status: agent-reviewed
+  reviewers: ["Claude Fable 5.2", "Gemini 4 Neon", "GPT-6.2 Sol"]
+  notes: >-
+    Distinct agent runs reviewed the mathematics and finite data. No
+    independent human peer review is claimed. The only deliberate sorry is
+    in the independent Comparator challenge. It is excluded from the proof
+    and from the unresolved proof counts.
+alignment:
+  namespace: BinaryNRD
+  statements:
+    - source: "Companion note, fourteen-bit existence theorem"
+      lean: BinaryNRD.counterexample14
+      module: Solution
+      status: proved
+    - source: "Additional eighteen-bit existence statement"
+      lean: BinaryNRD.counterexample18
+      module: Solution
+      status: proved
+      note: "Supplementary, outside comparator.json."
